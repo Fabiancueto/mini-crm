@@ -1,5 +1,5 @@
 <template>
-  <div class="app">
+  <v-app theme="crmDark" class="app">
     <template v-if="isAuthenticated">
       <AppNavbar />
       <div class="app-body">
@@ -12,10 +12,10 @@
     <template v-else>
       <RouterView />
     </template>
-  </div>
+  </v-app>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { useAuthStore } from '@/stores/auth'
 import { storeToRefs } from 'pinia'
 import AppNavbar from '@/components/layout/AppNavbar.vue'

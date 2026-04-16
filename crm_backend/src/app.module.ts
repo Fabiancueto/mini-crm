@@ -12,7 +12,7 @@ import { EncryptionModule } from './common/encryption/encryption.module';
 
 @Module({
   imports: [
-    ThrottlerModule.forRoot([{ ttl: 60000, limit: 10 }]),
+    ThrottlerModule.forRoot([{ ttl: 60000, limit: 100 }]),
     PrismaModule,
     EncryptionModule,
     AuthModule,

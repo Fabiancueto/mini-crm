@@ -152,14 +152,13 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, reactive, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { useVuelidate } from '@vuelidate/core'
 import { required, helpers, minValue } from '@vuelidate/validators'
 import { useOrdersStore } from '@/stores/orders'
 import { useAuthStore } from '@/stores/auth'
-import { useCustomersStore } from '@/stores/customers'
 import { storeToRefs } from 'pinia'
 import AppLoader from '@/components/common/AppLoader.vue'
 import AppAlert from '@/components/common/AppAlert.vue'

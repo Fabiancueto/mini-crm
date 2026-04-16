@@ -1,9 +1,9 @@
-import axios from 'axios'
+import axios, { type AxiosError } from 'axios'
 import { useAuthStore } from '@/stores/auth'
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:3000',
-  timeout: 10000
+  timeout: 10000,
 })
 
 // Request interceptor — adjunta el JWT
@@ -15,13 +15,13 @@ api.interceptors.request.use(
     }
     return config
   },
-  (error) => Promise.reject(error)
+  (error) => Promise.reject(error),
 )
 
 // Response interceptor — manejo de errores global
 api.interceptors.response.use(
   (response) => response,
-  async (error) => {
+  async (error: AxiosError) => {
     const authStore = useAuthStore()
     const status = error.response?.status
 
@@ -31,7 +31,7 @@ api.interceptors.response.use(
     }
 
     return Promise.reject(error)
-  }
+  },
 )
 
 export default api

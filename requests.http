@@ -1,0 +1,187 @@
+# Mini CRM — Colección de requests HTTP
+# Uso: instala la extensión "REST Client" en VS Code y haz clic en "Send Request"
+
+@baseUrl = http://localhost:3000
+@accessToken = PEGA_TU_TOKEN_AQUI
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# AUTH
+# ─────────────────────────────────────────────────────────────────────────────
+
+### Registro de usuario
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "nombre": "Fabian Cueto",
+  "email": "fabiancueto16@gmail.com",
+  "password": "cueto16*"
+}
+
+###
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "fabiancueto16@gmail.com",
+  "password": "cueto16*"
+}
+
+###
+
+### Refresh token
+POST {{baseUrl}}/auth/refresh
+Content-Type: application/json
+
+{
+  "refresh_token": "PEGA_TU_REFRESH_TOKEN_AQUI"
+}
+
+###
+
+### Perfil del usuario autenticado
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{accessToken}}
+
+###
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CLIENTES
+# ─────────────────────────────────────────────────────────────────────────────
+
+### Listar clientes (paginado)
+GET {{baseUrl}}/customers?page=1
+Authorization: Bearer {{accessToken}}
+
+###
+
+### Listar clientes con búsqueda
+GET {{baseUrl}}/customers?page=1&q=fabian
+Authorization: Bearer {{accessToken}}
+
+###
+
+### Obtener cliente por ID
+GET {{baseUrl}}/customers/1
+Authorization: Bearer {{accessToken}}
+
+###
+
+### Crear cliente
+POST {{baseUrl}}/customers
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "nombre": "Juan Pérez",
+  "email": "juan.perez@ejemplo.com",
+  "telefono": "+52 55 1234 5678",
+  "direccion": "Av. Insurgentes Sur 1234, Col. Del Valle, CDMX",
+  "documentoFiscal": "PEPJ801231ABC"
+}
+
+###
+
+### Actualizar cliente
+PATCH {{baseUrl}}/customers/1
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "telefono": "+52 55 9876 5432",
+  "direccion": "Calle Nueva 456, Col. Centro, CDMX"
+}
+
+###
+
+### Eliminar cliente (solo ADMIN)
+DELETE {{baseUrl}}/customers/1
+Authorization: Bearer {{accessToken}}
+
+###
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# ÓRDENES
+# ─────────────────────────────────────────────────────────────────────────────
+
+### Listar órdenes de un cliente
+GET {{baseUrl}}/customers/1/orders
+Authorization: Bearer {{accessToken}}
+
+###
+
+### Crear orden para un cliente
+POST {{baseUrl}}/customers/1/orders
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "monto": 1500.00,
+  "moneda": "MXN",
+  "notasInternas": "Cliente solicitó factura a nombre de empresa"
+}
+
+###
+
+### Crear orden en USD (sin notas internas)
+POST {{baseUrl}}/customers/1/orders
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "monto": 299.99,
+  "moneda": "USD"
+}
+
+###
+
+### Cambiar estatus a PAGADA
+PATCH {{baseUrl}}/orders/1/status
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "estatus": "PAGADA"
+}
+
+###
+
+### Cambiar estatus a CANCELADA (solo ADMIN)
+PATCH {{baseUrl}}/orders/1/status
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "estatus": "CANCELADA"
+}
+
+###
+
+### Listar todas las órdenes con filtros
+GET {{baseUrl}}/orders
+Authorization: Bearer {{accessToken}}
+
+###
+
+### Filtrar órdenes por estatus
+GET {{baseUrl}}/orders?status=CREADA
+Authorization: Bearer {{accessToken}}
+
+###
+
+### Filtrar órdenes por rango de fechas
+GET {{baseUrl}}/orders?from=2026-01-01&to=2026-12-31
+Authorization: Bearer {{accessToken}}
+
+###
+
+### Filtrar órdenes por estatus y fecha
+GET {{baseUrl}}/orders?status=PAGADA&from=2026-01-01&to=2026-12-31
+Authorization: Bearer {{accessToken}}
+
+###
