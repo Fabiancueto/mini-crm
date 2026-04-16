@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc *)",
+      "Bash(npm list *)",
+      "Bash(npm show *)",
+      "Bash(node -e \"const m = require\\('@prisma/adapter-mssql'\\); console.log\\(Object.keys\\(m\\)\\)\")",
+      "Bash(node -e \"const {PrismaMssql} = require\\('@prisma/adapter-mssql'\\); console.log\\(PrismaMssql.toString\\(\\).slice\\(0, 300\\)\\)\")"
+    ]
+  }
+}

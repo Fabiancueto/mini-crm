@@ -1,0 +1,163 @@
+### Variables globales
+# Reemplaza {{token}} con el access_token obtenido en login
+# Reemplaza {{refresh}} con el refresh_token obtenido en login
+
+@base = http://localhost:3000
+@token = PASTE_ACCESS_TOKEN_HERE
+@refresh = PASTE_REFRESH_TOKEN_HERE
+
+# ──────────────────────────────────────────
+# AUTH
+# ──────────────────────────────────────────
+
+### Registro de usuario
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "admin@demo.com",
+  "password": "Admin1234#",
+  "nombre": "Admin Demo"
+}
+
+###
+
+### Login
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@demo.com",
+  "password": "Admin1234#"
+}
+
+###
+
+### Renovar access token (refresh)
+POST {{base}}/auth/refresh
+Content-Type: application/json
+
+{
+  "refresh_token": "{{refresh}}"
+}
+
+###
+
+### Perfil del usuario autenticado
+GET {{base}}/auth/me
+Authorization: Bearer {{token}}
+
+###
+
+
+# ──────────────────────────────────────────
+# CUSTOMERS
+# ──────────────────────────────────────────
+
+### Listar clientes (paginado)
+GET {{base}}/customers?page=1
+Authorization: Bearer {{token}}
+
+###
+
+### Buscar clientes por nombre o email
+GET {{base}}/customers?page=1&q=grupo
+Authorization: Bearer {{token}}
+
+###
+
+### Obtener cliente por ID
+GET {{base}}/customers/1
+Authorization: Bearer {{token}}
+
+###
+
+### Crear cliente
+POST {{base}}/customers
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nombre": "Grupo CGE",
+  "email": "contacto@grupocge.com",
+  "telefono": "4491993391",
+  "direccion": "Av. Universidad 123, Aguascalientes",
+  "documentoFiscal": "GCE840512AB3"
+}
+
+###
+
+### Actualizar cliente
+PATCH {{base}}/customers/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "telefono": "4491000000"
+}
+
+###
+
+### Eliminar cliente (solo ADMIN)
+DELETE {{base}}/customers/1
+Authorization: Bearer {{token}}
+
+###
+
+
+# ──────────────────────────────────────────
+# ORDERS
+# ──────────────────────────────────────────
+
+### Listar órdenes de un cliente
+GET {{base}}/customers/1/orders
+Authorization: Bearer {{token}}
+
+###
+
+### Crear orden para un cliente
+POST {{base}}/customers/1/orders
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "monto": "1500.00",
+  "moneda": "MXN",
+  "notasInternas": "Cliente VIP, prioridad alta"
+}
+
+###
+
+### Listar todas las órdenes (con filtros opcionales)
+GET {{base}}/orders?status=CREADA&from=2026-01-01&to=2026-12-31
+Authorization: Bearer {{token}}
+
+###
+
+### Listar todas las órdenes (sin filtros)
+GET {{base}}/orders
+Authorization: Bearer {{token}}
+
+###
+
+### Cambiar estatus de orden a PAGADA
+PATCH {{base}}/orders/1/status
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "estatus": "PAGADA"
+}
+
+###
+
+### Cancelar orden (solo ADMIN)
+PATCH {{base}}/orders/1/status
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "estatus": "CANCELADA"
+}
+
+###
